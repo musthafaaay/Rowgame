@@ -41,9 +41,7 @@ const progression = new Progression(level => {
   showToast(`LEVEL ${String(level).padStart(2, '0')} · NEW CITY ROUTES OPEN`);
 });
 
-const mission = new MissionSystem(engine.scene, {
-  onComplete: completed => showToast(`${completed.title} COMPLETE · +${completed.reward} XP · +150 CR`)
-});
+const mission = new MissionSystem(engine.scene, handleMissionComplete);
 
 const tilt = new TiltController(value => { steeringTouch = value; });
 tilt.setSensitivity(engine.settings.sensitivity);
@@ -93,10 +91,29 @@ function showGameOver(reason) {
   audio.updateEngine(850, false, 0, false);
   $('pause-screen').classList.add('hidden');
   $('panel-screen').classList.add('hidden');
+  $('win-screen').classList.add('hidden');
   $('gameover-reason').textContent = reason;
   $('gameover-distance').textContent = `${(engine.vehicle.distance / 1000).toFixed(1)} KM`;
   $('gameover-level').textContent = String(progression.level).padStart(2, '0');
   $('gameover-screen').classList.remove('hidden');
+}
+
+function showRaceWin(completed) {
+  if (gameOver) return;
+  clearDriveInputs();
+  engine.setPaused(true);
+  audio.updateEngine(850, false, 0, false);
+  $('pause-screen').classList.add('hidden');
+  $('panel-screen').classList.add('hidden');
+  const seconds = Math.floor(mission.finishTime);
+  $('win-time').textContent = `${String(Math.floor(seconds / 60)).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}`;
+  $('win-reward').textContent = `+${completed.reward} XP · +150 CR`;
+  $('win-screen').classList.remove('hidden');
+}
+
+function handleMissionComplete(completed) {
+  if (completed.kind === 'sprint') showRaceWin(completed);
+  else showToast(`${completed.title} COMPLETE · +${completed.reward} XP · +150 CR`);
 }
 
 function resetDrive(returnToMenu = false) {
@@ -110,6 +127,7 @@ function resetDrive(returnToMenu = false) {
   $('pause-screen').classList.add('hidden');
   $('panel-screen').classList.add('hidden');
   $('gameover-screen').classList.add('hidden');
+  $('win-screen').classList.add('hidden');
   $('pause-button').classList.remove('active');
   if (returnToMenu) {
     engine.active = false; engine.setPaused(false); engine.cameraController.mode = 0;
@@ -144,8 +162,9 @@ engine.onStep = dt => {
   }
   mission.update(dt, car, progression, {
     onDiscovery: (_key, x, z) => showToast(`NEW DISTRICT DISCOVERED · ${[['HARBOR','OLD TOWN','NORTH'],['WEST MARKET','DOWNTOWN','EAST QUARTER'],['GARDEN ROW','CIVIC CENTER','SKYLINE']][z][x]}`),
+    onCheckpoint: (checkpoint, total) => showToast(checkpoint === total ? 'ALL CHECKPOINTS CLEAR · RETURN TO THE FINISH' : `CHECKPOINT ${checkpoint} / ${total} · ROUTE UPDATED`),
     onMissionFailed: () => showToast('TIME EXPIRED · ROUTE RESET'),
-    onComplete: completed => showToast(`${completed.title} COMPLETE · +${completed.reward} XP · +150 CR`)
+    onComplete: handleMissionComplete
   }, engine.city);
   uiTime += dt;
   if (uiTime >= 0.09) { hud.update(engine, progression, mission); uiTime = 0; }
@@ -170,9 +189,10 @@ function startGame() {
   gameOver = false;
   engine.start();
   $('start-screen').classList.add('hidden'); $('hud').classList.remove('hidden'); $('gameover-screen').classList.add('hidden');
+  $('win-screen').classList.add('hidden');
   if (touchDevice) document.body.classList.add('touch-device');
   engine.cameraController.update(1);
-  showToast('MERIDIAN IS YOURS · FIND YOUR OWN ROUTE');
+  showToast(mission.current.kind === 'sprint' ? 'GPS ROUTE ACTIVE · FOLLOW THE CHECKPOINTS' : 'MERIDIAN IS YOURS · FIND YOUR OWN ROUTE');
 }
 
 function setDay(value) {
@@ -301,6 +321,8 @@ $('resume-button').addEventListener('click', () => pauseGame(false));
 $('restart-button').addEventListener('click', () => { resetDrive(false); showToast('DRIVE RESET · MERIDIAN AWAITS'); });
 $('retry-button').addEventListener('click', () => { resetDrive(false); showToast('NEW DRIVE · WATCH THE ROAD'); });
 $('menu-button').addEventListener('click', () => { resetDrive(true); showToast('BACK IN THE GARAGE · TAKE ANOTHER RUN'); });
+$('win-replay').addEventListener('click', () => { resetDrive(false); showToast('GPS ROUTE RESET · GOOD LUCK'); });
+$('win-continue').addEventListener('click', () => { $('win-screen').classList.add('hidden'); engine.setPaused(false); showToast('RACE WON · FREE DRIVE CONTINUES'); });
 $('camera-button').addEventListener('click', () => showToast(`CAMERA · ${engine.cameraController.cycle()}`));
 $('reverse-button').addEventListener('click', () => {
   if (Math.abs(engine.vehicle.speed) > 2) { showToast('SLOW DOWN BEFORE CHANGING GEAR'); return; }

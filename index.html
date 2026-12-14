@@ -35,8 +35,8 @@
         <div class="start-content">
           <div class="eyebrow"><span class="eyebrow-line"></span> YOUR CITY. YOUR PACE.</div>
           <h1>CITY<br /><em>DRIVE</em><sup>03</sup></h1>
-          <p class="start-copy">Leave the map behind.<br />Find your own way through Meridian.</p>
-          <button id="start-drive" class="primary-button"><span>START DRIVING</span><b>↗</b></button>
+          <p class="start-copy">Follow the GPS.<br />Clear every checkpoint. Bring it home.</p>
+          <button id="start-drive" class="primary-button"><span>START RACE</span><b>↗</b></button>
           <button class="text-button" data-panel="garage">EXPLORE THE GARAGE <span>→</span></button>
         </div>
         <div class="start-footer"><span>MERIDIAN CITY <b>•</b> 06:42 PM</span><span>FREE ROAM <b>—</b> NO LIMITS</span><span class="keys-hint">WASD / ARROWS TO DRIVE</span></div>
@@ -51,7 +51,7 @@
 
         <div class="map-wrap"><canvas id="minimap" width="180" height="180"></canvas><div class="map-label"><i></i> LIVE MAP</div><span class="map-scale">N ↑</span></div>
 
-        <aside class="mission-card"><div class="mission-kicker"><i></i> ACTIVE DRIVE</div><div id="mission-title" class="mission-title">CITY EXPLORER</div><p id="mission-description">Discover the streets of Meridian.</p><div class="mission-bottom"><span id="mission-progress">0 / 4 zones</span><span id="mission-reward">+120 XP</span></div><div class="mission-track"><i id="mission-bar"></i></div><button id="mission-cycle" class="mission-cycle">CHANGE DRIVE <span>↗</span></button></aside>
+        <aside class="mission-card"><div class="mission-kicker"><i></i> ACTIVE DRIVE</div><div id="mission-title" class="mission-title">NEON SPRINT</div><p id="mission-description">Follow the GPS through four checkpoints, then return to the finish gate.</p><div id="mission-navigation" class="mission-navigation hidden" aria-live="polite"><span id="nav-arrow" class="nav-arrow" aria-hidden="true">↑</span><span class="nav-copy"><small id="nav-target">CHECKPOINT 1 / 4</small><strong id="nav-direction">STRAIGHT AHEAD</strong><span><b id="nav-distance">125 M</b> TO GO</span></span></div><div class="mission-bottom"><span id="mission-progress">0 / 4 checkpoints</span><span id="mission-reward">+220 XP</span></div><div class="mission-track"><i id="mission-bar"></i></div><button id="mission-cycle" class="mission-cycle">CHANGE DRIVE <span>↗</span></button></aside>
 
         <div class="location-toast" id="location-toast"><span>◉</span><b>MERIDIAN CITY</b><i>·</i><span id="location-label">DOWNTOWN</span></div>
 
@@ -72,6 +72,7 @@
       <section id="pause-screen" class="modal-screen hidden"><div class="modal-card pause-card"><div class="eyebrow">TAKE YOUR TIME</div><h2>PAUSED<span>.</span></h2><p>Your city is waiting.</p><button id="resume-button" class="primary-button"><span>BACK TO THE ROAD</span><b>↗</b></button><button class="text-button" data-panel="garage">GARAGE</button><button id="restart-button" class="text-button">RESTART DRIVE</button><button class="text-button" data-panel="settings">SETTINGS</button></div></section>
       <section id="panel-screen" class="modal-screen hidden"><div class="modal-card panel-card"><button id="panel-close" class="panel-close">×</button><div id="panel-content"></div></div></section>
       <section id="gameover-screen" class="modal-screen gameover-screen hidden"><div class="modal-card gameover-card"><div class="gameover-mark">×</div><div class="eyebrow">DRIVE INTERRUPTED</div><h2>GAME OVER<span>.</span></h2><p id="gameover-reason">VEHICLE COLLISION</p><div class="gameover-stats"><div><small>DISTANCE</small><b id="gameover-distance">0.0 KM</b></div><div><small>DRIVER LEVEL</small><b id="gameover-level">01</b></div></div><button id="retry-button" class="primary-button"><span>RESTART DRIVE</span><b>↻</b></button><button id="menu-button" class="text-button">RETURN TO MAIN MENU</button></div></section>
+      <section id="win-screen" class="modal-screen win-screen hidden" role="dialog" aria-modal="true" aria-labelledby="win-title"><div class="modal-card win-card"><div class="win-emblem">✦</div><div class="eyebrow">MERIDIAN GRAND PRIX</div><h2 id="win-title">YOU WIN<span>!</span></h2><p>FINISH LINE CROSSED · CITY CONQUERED</p><div class="win-stats"><div><small>RACE TIME</small><b id="win-time">00:00</b></div><div><small>REWARD</small><b id="win-reward">+220 XP</b></div></div><button id="win-replay" class="primary-button"><span>RACE AGAIN</span><b>↻</b></button><button id="win-continue" class="text-button">CONTINUE FREE DRIVE</button></div></section>
     </main>
   </body>
 </html>
