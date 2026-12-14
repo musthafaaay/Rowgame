@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#071010" />
+    <meta name="description" content="A free-roam 3D driving game in a living modern city." />
+    <title>CITY DRIVE 3D — Open road, your rules</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <main id="game" aria-label="City Drive 3D game">
+      <canvas id="world"></canvas>
+      <div class="vignette"></div>
+      <div class="impact-flash" id="impact-flash"></div>
+
+      <section id="start-screen" class="screen start-screen">
+        <div class="start-nav"><span class="brand-mark">CD<span>3</span></span><span class="online"><i></i> CITY IS LIVE</span><button class="profile-chip" data-panel="profile"><span class="profile-avatar">CD</span><span><b>YOUR PROFILE</b><small>DRIVER LVL <i id="start-level">01</i></small></span></button><button class="icon-button" data-panel="settings" aria-label="Settings">⚙</button></div>
+        <div class="start-content">
+          <div class="eyebrow"><span class="eyebrow-line"></span> YOUR CITY. YOUR PACE.</div>
+          <h1>CITY<br /><em>DRIVE</em><sup>03</sup></h1>
+          <p class="start-copy">Leave the map behind.<br />Find your own way through Meridian.</p>
+          <button id="start-drive" class="primary-button"><span>START DRIVING</span><b>↗</b></button>
+          <button class="text-button" data-panel="garage">EXPLORE THE GARAGE <span>→</span></button>
+        </div>
+        <div class="start-footer"><span>MERIDIAN CITY <b>•</b> 06:42 PM</span><span>FREE ROAM <b>—</b> NO LIMITS</span><span class="keys-hint">WASD / ARROWS TO DRIVE</span></div>
+      </section>
+
+      <section id="hud" class="hud hidden">
+        <header class="topbar">
+          <div class="city-tag"><span class="brand-small">CD<span>3</span></span><div><strong>MERIDIAN</strong><small id="district-name">DOWNTOWN · EAST</small></div></div>
+          <div class="xp-widget"><div class="xp-top"><span>DRIVER LVL <b id="level-value">01</b></span><span id="xp-value">0 / 240 XP</span></div><div class="xp-track"><i id="xp-bar"></i></div></div>
+          <div class="hud-actions"><button class="hud-button" id="weather-toggle" title="Toggle weather">☀ <span>DRY</span></button><button class="hud-button" id="day-toggle" title="Change time of day">◐ <span>DAY</span></button><button class="hud-button" data-panel="settings">⚙</button><button class="hud-button pause-button" id="pause-button">Ⅱ <span>PAUSE</span></button></div>
+        </header>
+
+        <div class="map-wrap"><canvas id="minimap" width="180" height="180"></canvas><div class="map-label"><i></i> LIVE MAP</div><span class="map-scale">N ↑</span></div>
+
+        <aside class="mission-card"><div class="mission-kicker"><i></i> ACTIVE DRIVE</div><div id="mission-title" class="mission-title">CITY EXPLORER</div><p id="mission-description">Discover the streets of Meridian.</p><div class="mission-bottom"><span id="mission-progress">0 / 4 zones</span><span id="mission-reward">+120 XP</span></div><div class="mission-track"><i id="mission-bar"></i></div><button id="mission-cycle" class="mission-cycle">CHANGE DRIVE <span>↗</span></button></aside>
+
+        <div class="location-toast" id="location-toast"><span>◉</span><b>MERIDIAN CITY</b><i>·</i><span id="location-label">DOWNTOWN</span></div>
+
+        <div class="speed-cluster">
+          <div class="dial-row"><div class="gauge" id="speed-gauge"><svg viewBox="0 0 180 180"><circle class="gauge-track" cx="90" cy="90" r="76"/><circle class="gauge-fill" id="speed-arc" cx="90" cy="90" r="76"/></svg><div class="gauge-content"><span id="speed-value">0</span><small>KM/H</small></div><span class="gauge-caption">SPEED</span></div><div class="rpm-gauge"><div class="rpm-heading">ENGINE <b id="engine-state">READY</b></div><div class="rpm-numbers"><span>0</span><span>2</span><span>4</span><span>6</span><span>8</span><span>10</span></div><div class="rpm-track"><i id="rpm-bar"></i></div><div class="rpm-footer"><span>RPM × 1000</span><span id="rpm-value">0.8</span></div><div class="gear-line"><span id="gear-value">P</span><small>GEAR</small><b id="fuel-value">⛽ 82%</b></div></div></div>
+        </div>
+
+        <div class="bottom-left-tools"><button class="round-control" id="camera-button" title="Change camera"><span>◉</span><small>CAM</small></button><button class="round-control" id="horn-button" title="Horn"><span>♬</span><small>HORN</small></button><button class="round-control" id="tilt-button" title="Enable tilt steering"><span>⌁</span><small>TILT</small></button></div>
+        <div class="bottom-right-tools"><button class="round-control" id="handbrake-button"><span>⏻</span><small>HANDBRAKE</small></button><button class="round-control" id="reverse-button"><span>R</span><small>REVERSE</small></button></div>
+
+        <div class="touch-steering" aria-label="Steering controls"><button data-control="left" class="steer-button">‹</button><button data-control="right" class="steer-button">›</button></div>
+        <div class="pedals" aria-label="Pedal controls"><button data-control="brake" class="pedal brake-pedal"><span class="pedal-icon">Ⅱ</span><small>BRAKE</small></button><button data-control="accelerate" class="pedal gas-pedal"><span class="pedal-icon">↑</span><small>THROTTLE</small></button></div>
+
+        <div class="toast" id="toast" aria-live="polite"></div>
+        <div class="level-up hidden" id="level-up"><div class="level-up-stars">✳</div><small>NEW DRIVER RANK</small><b>LEVEL <span id="new-level">02</span></b><span>THE CITY JUST GOT BIGGER.</span></div>
+      </section>
+
+      <section id="pause-screen" class="modal-screen hidden"><div class="modal-card pause-card"><div class="eyebrow">TAKE YOUR TIME</div><h2>PAUSED<span>.</span></h2><p>Your city is waiting.</p><button id="resume-button" class="primary-button"><span>BACK TO THE ROAD</span><b>↗</b></button><button class="text-button" data-panel="garage">GARAGE</button><button id="restart-button" class="text-button">RESTART DRIVE</button><button class="text-button" data-panel="settings">SETTINGS</button></div></section>
+      <section id="panel-screen" class="modal-screen hidden"><div class="modal-card panel-card"><button id="panel-close" class="panel-close">×</button><div id="panel-content"></div></div></section>
+      <section id="gameover-screen" class="modal-screen gameover-screen hidden"><div class="modal-card gameover-card"><div class="gameover-mark">×</div><div class="eyebrow">DRIVE INTERRUPTED</div><h2>GAME OVER<span>.</span></h2><p id="gameover-reason">VEHICLE COLLISION</p><div class="gameover-stats"><div><small>DISTANCE</small><b id="gameover-distance">0.0 KM</b></div><div><small>DRIVER LEVEL</small><b id="gameover-level">01</b></div></div><button id="retry-button" class="primary-button"><span>RESTART DRIVE</span><b>↻</b></button><button id="menu-button" class="text-button">RETURN TO MAIN MENU</button></div></section>
+    </main>
+  </body>
+</html>
