@@ -6,7 +6,17 @@ import { HUDController } from './HUDController.js';
 import { TiltController } from './TiltController.js';
 
 const $ = id => document.getElementById(id);
-const engine = new GameEngine($('world'));
+function showStartupError(error) {
+  const message = $('startup-error-message');
+  if (message) message.textContent = error?.message || String(error || 'Unknown startup error');
+  $('startup-error')?.classList.remove('hidden');
+  const start = $('start-drive'); if (start) start.disabled = true;
+  console.error('CITY DRIVE 3D startup error:', error);
+}
+window.addEventListener('error', event => showStartupError(event.error || event.message));
+window.addEventListener('unhandledrejection', event => showStartupError(event.reason));
+let engine;
+try { engine = new GameEngine($('world')); } catch (error) { showStartupError(error); throw error; }
 const audio = new AudioManager(); engine.setAudio(audio);
 const hud = new HUDController();
 let toastTimer = 0, levelTimer = 0;

@@ -7,6 +7,20 @@
     <meta name="description" content="A free-roam 3D driving game in a living modern city." />
     <title>CITY DRIVE 3D — Open road, your rules</title>
     <link rel="stylesheet" href="/src/styles.css" />
+    <script>
+      window.addEventListener('error', event => {
+        const panel = document.getElementById('startup-error');
+        if (!panel) return;
+        panel.classList.remove('hidden');
+        document.getElementById('startup-error-message').textContent = event.message || `Could not load ${event.filename || 'a game module'}`;
+      });
+      window.addEventListener('unhandledrejection', event => {
+        const panel = document.getElementById('startup-error');
+        if (!panel) return;
+        panel.classList.remove('hidden');
+        document.getElementById('startup-error-message').textContent = event.reason?.message || String(event.reason);
+      });
+    </script>
     <script type="module" src="/src/main.js"></script>
   </head>
   <body>
@@ -14,6 +28,7 @@
       <canvas id="world"></canvas>
       <div class="vignette"></div>
       <div class="impact-flash" id="impact-flash"></div>
+      <div class="startup-error hidden" id="startup-error" role="alert"><b>GAME COULD NOT START</b><span id="startup-error-message">Check that WebGL is enabled and reload the page.</span></div>
 
       <section id="start-screen" class="screen start-screen">
         <div class="start-nav"><span class="brand-mark">CD<span>3</span></span><span class="online"><i></i> CITY IS LIVE</span><button class="profile-chip" data-panel="profile"><span class="profile-avatar">CD</span><span><b>YOUR PROFILE</b><small>DRIVER LVL <i id="start-level">01</i></small></span></button><button class="icon-button" data-panel="settings" aria-label="Settings">⚙</button></div>
