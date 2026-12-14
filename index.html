@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#071010" />
     <meta name="description" content="A free-roam 3D driving game in a living modern city." />
     <title>CITY DRIVE 3D — Open road, your rules</title>
-    <link rel="stylesheet" href="/src/styles.css" />
+    <link rel="stylesheet" href="./src/styles.css" />
     <script>
       window.addEventListener('error', event => {
         const panel = document.getElementById('startup-error');
@@ -21,7 +21,7 @@
         document.getElementById('startup-error-message').textContent = event.reason?.message || String(event.reason);
       });
     </script>
-    <script type="module" src="/src/main.js"></script>
+    <script type="module" src="./src/main.js"></script>
   </head>
   <body>
     <main id="game" aria-label="City Drive 3D game">
