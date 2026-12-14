@@ -93,20 +93,22 @@ export class VehicleController {
     const rim = new THREE.MeshStandardMaterial({ color: '#b4c7c3', metalness: 0.88, roughness: 0.23 });
     const hub = new THREE.MeshStandardMaterial({ color: '#283639', metalness: 0.75, roughness: 0.35 });
     for (const x of [-1.05, 1.05]) for (const z of [-1.38, 1.38]) {
-      const wheel = new THREE.Group();
-      wheel.position.set(x, 0.48, z);
-      shell.add(wheel);
+      const steeringPivot = new THREE.Group();
+      steeringPivot.position.set(x, 0.48, z);
+      shell.add(steeringPivot);
+      const wheelRoll = new THREE.Group();
+      steeringPivot.add(wheelRoll);
       const tireMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.43, 0.43, 0.28, 24), tire);
       tireMesh.rotation.z = Math.PI / 2;
       tireMesh.castShadow = true;
-      wheel.add(tireMesh);
+      wheelRoll.add(tireMesh);
       const rimMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.27, 0.27, 0.29, 12), rim);
       rimMesh.rotation.z = Math.PI / 2;
-      wheel.add(rimMesh);
+      wheelRoll.add(rimMesh);
       const center = new THREE.Mesh(new THREE.CylinderGeometry(0.105, 0.105, 0.3, 12), hub);
       center.rotation.z = Math.PI / 2;
-      wheel.add(center);
-      this.wheels.push({ group: wheel, tire: tireMesh, front: z < 0 });
+      wheelRoll.add(center);
+      this.wheels.push({ steeringPivot, wheelRoll, tire: tireMesh, front: z < 0 });
     }
 
     const shadow = new THREE.Mesh(new THREE.CircleGeometry(1.55, 24), new THREE.MeshBasicMaterial({ color: '#020607', transparent: true, opacity: 0.3, depthWrite: false }));
@@ -180,9 +182,9 @@ export class VehicleController {
     const wheelSpin = this.speed * dt / 0.43;
     const suspensionClock = performance.now() * 0.004;
     this.wheels.forEach((item, index) => {
-      item.group.position.y = 0.48 + Math.sin(suspensionClock + index * 1.7) * Math.min(Math.abs(this.speed) * 0.00075, 0.035);
-      item.group.rotation.x += wheelSpin;
-      if (item.front) item.group.rotation.y = -this.steer * 0.42;
+      item.steeringPivot.position.y = 0.48 + Math.sin(suspensionClock + index * 1.7) * Math.min(Math.abs(this.speed) * 0.00075, 0.035);
+      item.wheelRoll.rotation.x += wheelSpin;
+      item.steeringPivot.rotation.y = item.front ? -this.steer * 0.42 : 0;
     });
     this.shell.rotation.z = THREE.MathUtils.damp(this.shell.rotation.z, -this.steer * speedFactor * 0.035, 5, dt);
     this.shell.position.y = 0.015 + Math.sin(performance.now() * 0.005) * Math.min(Math.abs(this.speed) * 0.0004, 0.018);
@@ -195,6 +197,7 @@ export class VehicleController {
   reset() {
     this.root.position.set(0, 0, 0);
     this.yaw = 0;
+    this.steer = 0;
     this.root.rotation.set(0, 0, 0);
     this.speed = 0;
     this.slip = 0;
@@ -202,6 +205,7 @@ export class VehicleController {
     this.reverse = false;
     this.handbrake = false;
     this.distance = 0;
+    this.wheels.forEach(item => { item.steeringPivot.rotation.y = 0; item.steeringPivot.position.y = 0.48; item.wheelRoll.rotation.x = 0; });
     this.controls = { left: false, right: false, brake: false, accelerate: false, steering: null };
   }
 }
